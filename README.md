@@ -23,6 +23,10 @@ decoding, but packaged as Android TV.
   hardware support on Broadwell, so their software decoders are disabled and YouTube streams
   H.264 instead of burning the CPU.
 - **Sound over HDMI.**
+- **Bluetooth** controllers, keyboards and headphones.
+- **32-bit x86 apps** next to the 64-bit system, so Play installs the native x86 build of apps
+  that have no x86_64 one (YouTube for Android TV) instead of a translated ARM build.
+- **WT20 HUD** performance overlay in the TV launcher, with a CPU performance boost setting.
 
 **Known limitations**
 
@@ -38,18 +42,33 @@ decoding, but packaged as Android TV.
 - `userdebug` build, signed with test keys.
 - **Testing:** this exact public build was boot-tested in a virtual machine. The dual-boot
   installer and the Android TV system were tested on a real WT20 connected to an LG TV with
-  earlier builds of the same tree.
+  the owner's builds of the same tree.
+
+## What is new in the 2026-11-26 build
+
+- Bluetooth controllers, keyboards and headphones stay connected (the TV product had GATT only).
+- 32-bit x86 apps: YouTube for Android TV now runs as a native x86 app.
+- HDMI audio: the output reports stereo PCM, so YouTube no longer opens a 5.1 passthrough
+  track that cannot play.
+- WT20 HUD app in the TV launcher, with a CPU performance boost (7 or 8 W instead of 6 W).
+- Wi-Fi: fixed the connection to old access points that drop a station sending an RSNXE.
+- Wi-Fi stays connected in sleep (see the
+  [tablet README](https://github.com/ibrahimaa9/toshiba-wt20-lineageos#wi-fi-in-sleep)). A TV box
+  on mains power does not suspend anyway.
 
 ## Download
 
-Build of 2026-11-18 (MediaFire):
+Build of 2026-11-26, on [SourceForge](https://sourceforge.net/projects/toshiba-wt20-android/files/2026-11-27/):
 
 | File | What it is |
 |---|---|
-| [`lineage-23.2-20261118-UNOFFICIAL-pc_x86_64_tv-wt20-tv-dual.img`](https://www.mediafire.com/file/vhkdkeem96859om/lineage-23.2-20261118-UNOFFICIAL-pc_x86_64_tv-wt20-tv-dual.img/file) (1.32 GB) | The dual-boot installer stick: the Android TV system, the unattended "install next to Windows" entry, and a `windows` folder with the preparation scripts. |
+| [`lineage-23.2-20261126-UNOFFICIAL-pc_x86_64_tv-wt20-tv-dual.img`](https://sourceforge.net/projects/toshiba-wt20-android/files/2026-11-27/lineage-23.2-20261126-UNOFFICIAL-pc_x86_64_tv-wt20-tv-dual.img/download) (1.45 GB) | The dual-boot installer stick: the Android TV system, the unattended "install next to Windows" entry, and a `windows` folder with the preparation scripts. |
 
 Check the file against [`SHA256SUMS`](SHA256SUMS) after you download it
 (`sha256sum -c SHA256SUMS`, or `certutil -hashfile <file> SHA256` on Windows).
+
+The same kind of stick exists for the tablet system (LineageOS next to Windows): the `wt20-dual`
+image in [toshiba-wt20-lineageos](https://github.com/ibrahimaa9/toshiba-wt20-lineageos#download).
 
 ## Install
 
@@ -96,13 +115,15 @@ is also on the stick. In short:
    `bash ~/dual/mkstub.sh`, then run
    `PRODUCT=pc_x86_64_tv bash ~/dual/make-tv-stick.sh ~/dual`, which writes
    `~/images/<name>-wt20-tv-dual.img`.
+   For the tablet system, build `pc_x86_64` and run `bash ~/dual/make-dual-tablet.sh`, which
+   writes `~/images/<name>-wt20-dual.img` (the same stick with "LineageOS" in its texts).
 
 ## What is in this repository
 
 | Path | Contents |
 |---|---|
 | `device/pc/pc_x86_64_tv/` | The Android TV product: `atv_base.mk`, LineageOS's TV config, the WT20 additions, and Google TV apps from `vendor/gapps_tv`. |
-| `dualboot/` | The stick builder (`make-tv-stick.sh`), the unattended installer's ramdisk add-on (`tools/make-stick-files.py`), the boot chooser (`mkstub.sh`, `files/wt20-stub.cfg`), and the Windows scripts (`windows/`). |
+| `dualboot/` | The stick builder (`make-tv-stick.sh`, and `make-dual-tablet.sh` for the tablet system), the unattended installer's ramdisk add-on (`tools/make-stick-files.py`), the boot chooser (`mkstub.sh`, `files/wt20-stub.cfg`), and the Windows scripts (`windows/`). |
 | `scripts/` | The TV build, Google TV app collection, and privileged-permission check. |
 
 The TV-specific parts of the WT20 device tree are in the tablet repository's `device/pc/wt20`:
